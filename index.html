@@ -11,7 +11,7 @@
     --surface: #ffffff;
     --surface2: #f1efe8;
     --border: rgba(0,0,0,0.1);
-    --border2: rgba(0,0,0,0.2);
+    --border2: rgba(0,0,0,0.18);
     --text: #1a1a18;
     --text2: #5f5e5a;
     --text3: #888780;
@@ -26,94 +26,85 @@
     --red-light: #FCEBEB;
     --teal: #1D9E75;
     --radius: 8px;
-    --radius-lg: 12px;
+    --radius-lg: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; }
-  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
-  .header { display: flex; align-items: center; gap: 14px; margin-bottom: 2rem; }
-  .header-icon { width: 48px; height: 48px; background: var(--blue-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-  h1 { font-size: 22px; font-weight: 600; }
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+  .header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.75rem; }
+  .header-icon { width: 48px; height: 48px; background: var(--blue-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  h1 { font-size: 21px; font-weight: 700; }
   .header-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
 
-  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
-  .metric { background: var(--surface2); border-radius: var(--radius); padding: 14px 16px; }
-  .metric-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
-  .metric-value { font-size: 22px; font-weight: 600; color: var(--text); }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .metric { background: var(--surface2); border-radius: var(--radius); padding: 13px 15px; }
+  .metric-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric-value { font-size: 20px; font-weight: 700; color: var(--text); }
   .metric-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
 
   .card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
-  .card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
-  .card-title span { font-size: 16px; }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 1rem; display: flex; align-items: center; gap: 7px; }
 
-  .upload-zone { border: 2px dashed var(--border2); border-radius: var(--radius-lg); padding: 2rem; text-align: center; cursor: pointer; transition: background 0.15s; margin-bottom: 1rem; }
-  .upload-zone:hover { background: var(--surface2); }
-  .upload-zone .icon { font-size: 36px; display: block; margin-bottom: 8px; }
-  .upload-zone p { font-size: 15px; color: var(--text2); }
-  .upload-zone small { font-size: 12px; color: var(--text3); margin-top: 4px; display: block; }
-  #fileInput { display: none; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; }
+  .form-group input, .form-group select { padding: 10px 12px; border: 1px solid var(--border2); border-radius: var(--radius); font-size: 14px; background: var(--surface); color: var(--text); width: 100%; }
+  .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(24,95,165,0.12); }
+  .form-hint { font-size: 11px; color: var(--text3); margin-top: 2px; }
 
-  .btn { padding: 10px 16px; border-radius: var(--radius); font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border2); background: transparent; color: var(--text); transition: background 0.15s; }
+  .btn { padding: 11px 18px; border-radius: var(--radius); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border2); background: transparent; color: var(--text); transition: all 0.15s; }
   .btn:hover { background: var(--surface2); }
-  .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); width: 100%; justify-content: center; font-size: 15px; padding: 13px; }
   .btn-primary:hover { background: var(--blue-dark); }
   .btn-sm { padding: 5px 10px; font-size: 12px; }
   .btn-danger { color: var(--red); border-color: #F09595; }
   .btn-danger:hover { background: var(--red-light); }
-
-  .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.15); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.7s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   .alert { padding: 12px 16px; border-radius: var(--radius); font-size: 13px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
   .alert-ok { background: var(--green-light); color: #27500A; border: 0.5px solid #97C459; }
   .alert-warn { background: var(--amber-light); color: #633806; border: 0.5px solid #EF9F27; }
   .alert-err { background: var(--red-light); color: #791F1F; border: 0.5px solid #F09595; }
   .alert-info { background: var(--blue-light); color: var(--blue-dark); border: 0.5px solid #85B7EB; }
-  .alert-icon { font-size: 18px; flex-shrink: 0; }
 
-  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 0.5rem; }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
   .check-item { background: var(--surface2); border-radius: var(--radius); padding: 12px 14px; }
   .check-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .check-value { font-size: 16px; font-weight: 600; }
+  .check-value { font-size: 15px; font-weight: 700; }
   .check-note { font-size: 12px; color: var(--text2); margin-top: 3px; }
   .ok { color: var(--green); }
   .warn { color: var(--amber); }
   .err { color: var(--red); }
 
-  .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
   .badge-ok { background: var(--green-light); color: var(--green); }
   .badge-warn { background: var(--amber-light); color: var(--amber); }
   .badge-err { background: var(--red-light); color: var(--red); }
   .badge-info { background: var(--blue-light); color: var(--blue); }
 
-  .chart-wrap { position: relative; width: 100%; height: 240px; }
+  .chart-wrap { position: relative; width: 100%; height: 230px; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 12px; color: var(--text2); }
   .legend span { display: flex; align-items: center; gap: 5px; }
   .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
 
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; font-size: 13px; border-collapse: collapse; }
-  th { font-size: 11px; font-weight: 600; color: var(--text2); padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.04em; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; font-size: 13px; border-collapse: collapse; min-width: 500px; }
+  th { font-size: 11px; font-weight: 700; color: var(--text2); padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.04em; }
   td { padding: 10px 10px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: var(--surface2); }
 
-  .empty { text-align: center; padding: 2.5rem; color: var(--text3); }
-  .empty-icon { font-size: 40px; display: block; margin-bottom: 10px; }
+  .empty { text-align: center; padding: 2rem; color: var(--text3); font-size: 13px; }
+  .empty-icon { font-size: 36px; display: block; margin-bottom: 8px; }
 
-  .status-bar { padding: 10px 0; min-height: 40px; }
-  .loading-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text2); }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 1rem 0; }
 
-  .key-box { background: var(--surface2); border-radius: var(--radius); padding: 10px 14px; font-size: 12px; color: var(--text2); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
-  .key-box input { flex: 1; border: 1px solid var(--border2); border-radius: 6px; padding: 6px 10px; font-size: 13px; background: var(--surface); color: var(--text); }
-  .key-status { font-size: 11px; font-weight: 600; }
-  .key-ok { color: var(--green); }
-  .key-missing { color: var(--red); }
+  .tip-box { background: var(--blue-light); border-radius: var(--radius); padding: 10px 14px; font-size: 12px; color: var(--blue-dark); margin-bottom: 1rem; display: flex; gap: 8px; }
 
-  @media (max-width: 600px) {
-    .container { padding: 1rem 0.75rem; }
+  @media (max-width: 500px) {
     h1 { font-size: 18px; }
-    .metric-value { font-size: 18px; }
+    .metric-value { font-size: 17px; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -124,234 +115,266 @@
     <div class="header-icon">⚡</div>
     <div>
       <h1>Tracker Bollette Energia</h1>
-      <div class="header-sub">Storico automatico · Analisi costi · Check mercato</div>
+      <div class="header-sub">Storico · Analisi costi · Check mercato</div>
     </div>
-  </div>
-
-  <!-- API KEY -->
-  <div class="card">
-    <div class="card-title"><span>🔑</span> Chiave API Anthropic</div>
-    <div class="key-box">
-      <input type="password" id="apiKeyInput" placeholder="Incolla qui la tua API key: sk-ant-..." oninput="saveKey()">
-      <span class="key-status" id="keyStatus">—</span>
-    </div>
-    <small style="font-size:12px; color:var(--text3)">La chiave viene salvata solo nel tuo browser (localStorage). Non viene mai inviata altrove. Ottienila su <a href="https://console.anthropic.com" target="_blank" style="color:var(--blue)">console.anthropic.com</a></small>
   </div>
 
   <!-- METRICHE -->
   <div class="metrics">
-    <div class="metric"><div class="metric-label">Fatture caricate</div><div class="metric-value" id="mCount">—</div></div>
-    <div class="metric"><div class="metric-label">Costo medio €/kWh</div><div class="metric-value" id="mAvgCost">—</div><div class="metric-sub">imponibile / kWh</div></div>
-    <div class="metric"><div class="metric-label">Consumo medio/mese</div><div class="metric-value" id="mAvgConsume">—</div><div class="metric-sub">kWh</div></div>
+    <div class="metric"><div class="metric-label">Fatture</div><div class="metric-value" id="mCount">0</div></div>
+    <div class="metric"><div class="metric-label">Costo medio €/kWh</div><div class="metric-value" id="mAvgCost">—</div><div class="metric-sub">all-in imponibile</div></div>
+    <div class="metric"><div class="metric-label">Consumo medio</div><div class="metric-value" id="mAvgConsume">—</div><div class="metric-sub">kWh/mese</div></div>
     <div class="metric"><div class="metric-label">Spesa totale</div><div class="metric-value" id="mTotal">—</div></div>
-    <div class="metric"><div class="metric-label">Fornitore attuale</div><div class="metric-value" id="mFornitore" style="font-size:16px">—</div><div class="metric-sub" id="mOfferta">—</div></div>
+    <div class="metric"><div class="metric-label">Fornitore</div><div class="metric-value" id="mFornitore" style="font-size:15px">—</div><div class="metric-sub" id="mOfferta">—</div></div>
   </div>
 
   <!-- CHECK MERCATO -->
   <div class="card" id="checkCard" style="display:none">
-    <div class="card-title"><span>🎯</span> Check costo vs mercato</div>
+    <div class="card-title">🎯 Check costo vs mercato</div>
     <div id="checkContent"></div>
   </div>
 
-  <!-- UPLOAD -->
+  <!-- FORM INSERIMENTO -->
   <div class="card">
-    <div class="card-title"><span>📄</span> Carica bolletta del mese</div>
-    <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-      <span class="icon">☁️</span>
-      <p>Trascina o clicca per caricare la bolletta</p>
-      <small>PDF oppure immagine (JPG/PNG) — Sorgenia, Octopus, Enel, A2A e altri</small>
+    <div class="card-title">➕ Inserisci bolletta</div>
+    <div class="tip-box">💡 Trova i dati nello "Scontrino dell'energia" della bolletta — di solito è a pagina 2.</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Mese</label>
+        <select id="fMese">
+          <option value="1">Gennaio</option><option value="2">Febbraio</option>
+          <option value="3">Marzo</option><option value="4">Aprile</option>
+          <option value="5">Maggio</option><option value="6">Giugno</option>
+          <option value="7">Luglio</option><option value="8">Agosto</option>
+          <option value="9">Settembre</option><option value="10">Ottobre</option>
+          <option value="11">Novembre</option><option value="12">Dicembre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Anno</label>
+        <input type="number" id="fAnno" value="2026" min="2020" max="2035">
+      </div>
+      <div class="form-group">
+        <label>Fornitore</label>
+        <input type="text" id="fFornitore" placeholder="es. Octopus, Sorgenia">
+      </div>
+      <div class="form-group">
+        <label>Offerta</label>
+        <input type="text" id="fOfferta" placeholder="es. Fissa 12M">
+      </div>
+      <div class="form-group">
+        <label>Consumo (kWh)</label>
+        <input type="number" id="fKwh" placeholder="es. 405" step="0.1">
+        <div class="form-hint">Totale kWh fatturati</div>
+      </div>
+      <div class="form-group">
+        <label>Importo totale (€)</label>
+        <input type="number" id="fImporto" placeholder="es. 155.29" step="0.01">
+        <div class="form-hint">Totale da pagare</div>
+      </div>
+      <div class="form-group">
+        <label>Imponibile (€)</label>
+        <input type="number" id="fNetto" placeholder="es. 141.17" step="0.01">
+        <div class="form-hint">Senza IVA</div>
+      </div>
+      <div class="form-group">
+        <label>Solo energia (€/kWh)</label>
+        <input type="number" id="fPrezzoEnergia" placeholder="es. 0.137" step="0.001">
+        <div class="form-hint">Voce "vendita energia"</div>
+      </div>
+      <div class="form-group">
+        <label>Tipo prezzo</label>
+        <select id="fTipo">
+          <option value="fisso">Fisso</option>
+          <option value="variabile">Variabile</option>
+          <option value="indicizzato">Indicizzato PUN</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Lettura</label>
+        <select id="fLettura">
+          <option value="effettiva">Effettiva</option>
+          <option value="stimata">Stimata</option>
+          <option value="misto">Misto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Potenza (kW)</label>
+        <input type="number" id="fPotenza" placeholder="es. 6" step="0.5">
+      </div>
     </div>
-    <input type="file" id="fileInput" accept=".pdf,image/*">
-    <div class="status-bar" id="statusBar"></div>
+
+    <button class="btn btn-primary" onclick="addBill()">✚ Aggiungi bolletta</button>
+    <div id="formStatus" style="margin-top:10px"></div>
   </div>
 
   <!-- GRAFICI -->
   <div class="card">
-    <div class="card-title"><span>📊</span> Importo mensile (€)</div>
+    <div class="card-title">📊 Importo mensile (€)</div>
     <div class="legend">
       <span><span class="legend-dot" style="background:#185FA5"></span>Importo da pagare</span>
-      <span><span class="legend-dot" style="background:#1D9E75;"></span>Costo medio €/kWh (asse dx)</span>
+      <span><span class="legend-dot" style="background:#1D9E75"></span>Costo €/kWh (asse dx)</span>
     </div>
-    <div class="chart-wrap"><canvas id="chartImporti" role="img" aria-label="Importi mensili bollette"></canvas></div>
+    <div class="chart-wrap"><canvas id="chartImporti" role="img" aria-label="Importi mensili"></canvas></div>
   </div>
 
   <div class="card">
-    <div class="card-title"><span>⚡</span> Consumo mensile (kWh)</div>
-    <div class="chart-wrap"><canvas id="chartConsumi" role="img" aria-label="Consumi mensili kWh"></canvas></div>
+    <div class="card-title">⚡ Consumo mensile (kWh)</div>
+    <div class="chart-wrap"><canvas id="chartConsumi" role="img" aria-label="Consumi mensili"></canvas></div>
   </div>
 
-  <!-- TABELLA STORICO -->
+  <!-- TABELLA -->
   <div class="card">
-    <div class="card-title"><span>📋</span> Storico dettagliato</div>
+    <div class="card-title">📋 Storico dettagliato</div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Periodo</th>
-            <th>Fornitore</th>
-            <th>Offerta</th>
-            <th>kWh</th>
-            <th>Importo</th>
-            <th>€/kWh</th>
-            <th>Tipo prezzo</th>
-            <th>Lettura</th>
-            <th></th>
+            <th>Periodo</th><th>Fornitore</th><th>kWh</th>
+            <th>Importo</th><th>€/kWh</th><th>Tipo</th><th>Lettura</th><th></th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
-      <div id="emptyState" class="empty"><span class="empty-icon">📭</span>Nessuna bolletta ancora caricata.<br>Inizia caricando la prima fattura.</div>
+      <div id="emptyState" class="empty"><span class="empty-icon">📭</span>Nessuna bolletta ancora inserita.<br>Compila il form qui sopra per iniziare.</div>
     </div>
   </div>
 
-  <div style="text-align:center; font-size:12px; color:var(--text3); margin-top:2rem; padding-bottom:1rem;">
-    Tracker Bollette Energia · Dati salvati nel tuo browser · <a href="#" onclick="confirmReset(); return false;" style="color:var(--red)">Azzera tutti i dati</a>
+  <div style="text-align:center; font-size:12px; color:var(--text3); margin-top:1.5rem;">
+    Tracker Bollette Energia · Dati salvati nel browser · 
+    <a href="#" onclick="confirmReset(); return false;" style="color:var(--red)">Azzera tutti i dati</a>
   </div>
 
 </div>
 
 <script>
-const STORAGE_KEY = 'energy_tracker_v1';
-const KEY_STORAGE = 'anthropic_api_key';
+const STORAGE_KEY = 'energy_tracker_v2';
 let bills = [];
 let chartI = null, chartC = null;
 
-const BENCHMARK = {
-  elettricita: { min: 0.17, max: 0.26, label: 'Elettricità mercato libero (energia+rete+oneri)' },
-  soloEnergia: { min: 0.13, max: 0.20, label: 'Solo materia energia mercato libero' }
-};
+const MESI = ['','Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+const BENCHMARK_ALLIN = { min: 0.17, max: 0.26 };
+const BENCHMARK_ENERGIA = { min: 0.13, max: 0.20 };
 
 function init() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) { try { bills = JSON.parse(saved); } catch(e) { bills = []; } }
-  const key = localStorage.getItem(KEY_STORAGE);
-  if (key) { document.getElementById('apiKeyInput').value = key; updateKeyStatus(key); }
+  const now = new Date();
+  document.getElementById('fMese').value = now.getMonth() + 1;
+  document.getElementById('fAnno').value = now.getFullYear();
   render();
-  setupDrop();
 }
 
-function saveKey() {
-  const k = document.getElementById('apiKeyInput').value.trim();
-  localStorage.setItem(KEY_STORAGE, k);
-  updateKeyStatus(k);
-}
+function addBill() {
+  const mese = parseInt(document.getElementById('fMese').value);
+  const anno = parseInt(document.getElementById('fAnno').value);
+  const fornitore = document.getElementById('fFornitore').value.trim();
+  const kwh = parseFloat(document.getElementById('fKwh').value);
+  const importo = parseFloat(document.getElementById('fImporto').value);
+  const netto = parseFloat(document.getElementById('fNetto').value) || null;
+  const prezzoEnergia = parseFloat(document.getElementById('fPrezzoEnergia').value) || null;
+  const tipo = document.getElementById('fTipo').value;
+  const lettura = document.getElementById('fLettura').value;
+  const potenza = parseFloat(document.getElementById('fPotenza').value) || null;
+  const offerta = document.getElementById('fOfferta').value.trim();
 
-function updateKeyStatus(k) {
-  const el = document.getElementById('keyStatus');
-  if (k && k.startsWith('sk-ant-')) { el.textContent = '✓ Salvata'; el.className = 'key-status key-ok'; }
-  else if (k) { el.textContent = '⚠ Formato non valido'; el.className = 'key-status key-missing'; }
-  else { el.textContent = 'Non inserita'; el.className = 'key-status key-missing'; }
-}
-
-function getKey() { return localStorage.getItem(KEY_STORAGE) || ''; }
-
-function setupDrop() {
-  const dz = document.getElementById('dropZone');
-  document.getElementById('fileInput').addEventListener('change', e => { if (e.target.files[0]) processFile(e.target.files[0]); e.target.value = ''; });
-  dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.background = 'var(--surface2)'; });
-  dz.addEventListener('dragleave', () => { dz.style.background = ''; });
-  dz.addEventListener('drop', e => { e.preventDefault(); dz.style.background = ''; if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]); });
-}
-
-function setStatus(html) { document.getElementById('statusBar').innerHTML = html; }
-
-async function processFile(file) {
-  const key = getKey();
-  if (!key || !key.startsWith('sk-ant-')) {
-    setStatus('<div class="alert alert-err"><span class="alert-icon">⚠️</span><span>Inserisci prima la chiave API Anthropic nel campo in alto.</span></div>');
+  if (!fornitore || !kwh || !importo || !mese || !anno) {
+    document.getElementById('formStatus').innerHTML = '<div class="alert alert-err">⚠️ Compila almeno: Fornitore, kWh e Importo totale.</div>';
     return;
   }
-  setStatus('<div class="loading-row"><div class="spinner"></div><span>Lettura fattura in corso...</span></div>');
-  const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
-  const mt = file.type || (file.name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg');
-  const blocks = [];
-  if (mt === 'application/pdf') {
-    blocks.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64 } });
-  } else {
-    blocks.push({ type: 'image', source: { type: 'base64', media_type: mt, data: b64 } });
-  }
-  blocks.push({ type: 'text', text: `Sei un estrattore dati da bollette energetiche italiane. Estrai i dati e rispondi SOLO con JSON valido, senza markdown, senza backtick:
-{"periodo":"MMM YYYY","anno":2026,"mese":3,"fornitore":"nome breve","consumo_kwh":405.1,"importo_totale":155.29,"importo_netto":141.17,"prezzo_energia_kwh":0.2239,"prezzo_medio_kwh":0.2689,"lettura":"effettiva|stimata|misto","potenza_kw":8,"offerta":"nome offerta","tipo_prezzo":"fisso|variabile|indicizzato","note":"eventuali anomalie o note rilevanti, stringa breve"}
-Regole: importo_netto=imponibile senza IVA. prezzo_energia_kwh=solo vendita energia (senza rete/oneri). prezzo_medio_kwh=importo_netto/consumo_kwh. Se un campo manca usa null.` });
 
-  setStatus('<div class="loading-row"><div class="spinner"></div><span>Estrazione e analisi dati con AI...</span></div>');
-  try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-calls': 'true' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: blocks }] })
-    });
-    const data = await resp.json();
-    if (data.error) throw new Error(data.error.message);
-    const raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    const bill = JSON.parse(raw.replace(/```json|```/g, '').trim());
-    bill.id = Date.now();
-    const idx = bills.findIndex(b => b.mese === bill.mese && b.anno === bill.anno);
-    if (idx >= 0) { bills[idx] = bill; setStatus('<div class="alert alert-info"><span class="alert-icon">🔄</span><span><strong>Aggiornata:</strong> ' + bill.periodo + ' — ' + bill.fornitore + '</span></div>'); }
-    else { bills.push(bill); setStatus('<div class="alert alert-ok"><span class="alert-icon">✅</span><span><strong>Aggiunta:</strong> ' + bill.periodo + ' — ' + bill.fornitore + ' | ' + bill.consumo_kwh + ' kWh | € ' + bill.importo_totale.toFixed(2) + '</span></div>'); }
-    bills.sort((a, b) => a.anno !== b.anno ? a.anno - b.anno : a.mese - b.mese);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bills));
-    render();
-  } catch(err) {
-    setStatus('<div class="alert alert-err"><span class="alert-icon">❌</span><span>Errore: ' + err.message + '</span></div>');
+  const prezzoMedio = netto ? parseFloat((netto / kwh).toFixed(4)) : parseFloat((importo * 0.9 / kwh).toFixed(4));
+  const periodo = MESI[mese] + ' ' + anno;
+
+  const bill = { id: Date.now(), mese, anno, periodo, fornitore, offerta, consumo_kwh: kwh, importo_totale: importo, importo_netto: netto, prezzo_energia_kwh: prezzoEnergia, prezzo_medio_kwh: prezzoMedio, tipo_prezzo: tipo, lettura, potenza_kw: potenza };
+
+  const idx = bills.findIndex(b => b.mese === mese && b.anno === anno);
+  if (idx >= 0) {
+    bills[idx] = bill;
+    document.getElementById('formStatus').innerHTML = '<div class="alert alert-info">🔄 Bolletta aggiornata: <strong>' + periodo + '</strong></div>';
+  } else {
+    bills.push(bill);
+    document.getElementById('formStatus').innerHTML = '<div class="alert alert-ok">✅ Aggiunta: <strong>' + periodo + ' — ' + fornitore + '</strong> | ' + kwh + ' kWh | € ' + importo.toFixed(2) + '</div>';
   }
+
+  bills.sort((a, b) => a.anno !== b.anno ? a.anno - b.anno : a.mese - b.mese);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(bills));
+  clearForm();
+  render();
+}
+
+function clearForm() {
+  ['fFornitore','fOfferta','fKwh','fImporto','fNetto','fPrezzoEnergia','fPotenza'].forEach(id => document.getElementById(id).value = '');
+}
+
+function deleteBill(id) {
+  if (!confirm('Eliminare questa bolletta?')) return;
+  bills = bills.filter(b => b.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(bills));
+  render();
+}
+
+function confirmReset() {
+  if (!bills.length) return;
+  if (!confirm('Eliminare TUTTI i dati? Operazione non reversibile.')) return;
+  bills = [];
+  localStorage.removeItem(STORAGE_KEY);
+  render();
 }
 
 function renderCheck() {
   const card = document.getElementById('checkCard');
-  const content = document.getElementById('checkContent');
   if (!bills.length) { card.style.display = 'none'; return; }
   card.style.display = 'block';
   const last = bills[bills.length - 1];
-  const avg3 = bills.slice(-3).filter(b => b.prezzo_medio_kwh).reduce((s, b) => s + b.prezzo_medio_kwh, 0) / Math.max(1, bills.slice(-3).filter(b => b.prezzo_medio_kwh).length);
-  const bMin = BENCHMARK.elettricita.min, bMax = BENCHMARK.elettricita.max;
-  const bEMin = BENCHMARK.soloEnergia.min, bEMax = BENCHMARK.soloEnergia.max;
   const cost = last.prezzo_medio_kwh;
   const eCost = last.prezzo_energia_kwh;
+  const avg3 = bills.slice(-3).filter(b => b.prezzo_medio_kwh).reduce((s,b) => s+b.prezzo_medio_kwh, 0) / Math.max(1, bills.slice(-3).filter(b=>b.prezzo_medio_kwh).length);
 
-  let valStatus, valText, valClass;
-  if (!cost) { valStatus = '—'; valText = 'Dati non disponibili'; valClass = ''; }
-  else if (cost < bMin) { valStatus = '✓ Sotto mercato'; valText = 'Ottimo risparmio'; valClass = 'ok'; }
-  else if (cost <= bMax) { valStatus = '◎ In linea'; valText = 'Nella media di mercato'; valClass = ''; }
-  else { valStatus = '⚠ Sopra mercato'; valText = 'Valuta di cambiare offerta'; valClass = 'warn'; }
+  let valClass = '', valStatus = '—', valNote = '';
+  if (cost) {
+    if (cost < BENCHMARK_ALLIN.min) { valClass = 'ok'; valStatus = '✓ Sotto mercato'; valNote = 'Ottimo risparmio'; }
+    else if (cost <= BENCHMARK_ALLIN.max) { valStatus = '◎ In linea'; valNote = 'Nella media di mercato'; }
+    else { valClass = 'warn'; valStatus = '⚠ Sopra mercato'; valNote = 'Valuta offerta migliore'; }
+  }
 
-  let letturaBadge = last.lettura === 'effettiva' ? '<span class="badge badge-ok">✓ Effettiva</span>' : last.lettura === 'stimata' ? '<span class="badge badge-warn">⚠ Stimata</span>' : '<span class="badge badge-info">' + (last.lettura || '—') + '</span>';
+  const letturaBadge = last.lettura === 'effettiva' ? '<span class="badge badge-ok">✓ Effettiva</span>' : last.lettura === 'stimata' ? '<span class="badge badge-warn">⚠ Stimata</span>' : '<span class="badge badge-info">' + (last.lettura||'—') + '</span>';
+  const tipoBadge = last.tipo_prezzo === 'fisso' ? '<span class="badge badge-ok">Fisso</span>' : last.tipo_prezzo === 'variabile' ? '<span class="badge badge-warn">Variabile</span>' : '<span class="badge badge-info">Indicizzato</span>';
 
-  content.innerHTML = `
+  document.getElementById('checkContent').innerHTML = `
     <div class="check-grid">
       <div class="check-item">
         <div class="check-label">Ultima bolletta</div>
         <div class="check-value">${last.periodo} — ${last.fornitore}</div>
-        <div class="check-note">${last.offerta || ''} · ${last.tipo_prezzo || ''}</div>
+        <div class="check-note">${last.offerta || ''} &nbsp; ${tipoBadge}</div>
       </div>
       <div class="check-item">
         <div class="check-label">Costo medio all-in</div>
         <div class="check-value ${valClass}">${cost ? '€ ' + cost.toFixed(3) + '/kWh' : '—'}</div>
-        <div class="check-note ${valClass}">${valStatus} — ${valText}</div>
+        <div class="check-note ${valClass}">${valStatus} — ${valNote}</div>
       </div>
       <div class="check-item">
-        <div class="check-label">Solo energia (vendita)</div>
+        <div class="check-label">Solo energia</div>
         <div class="check-value">${eCost ? '€ ' + eCost.toFixed(3) + '/kWh' : '—'}</div>
-        <div class="check-note">Benchmark: € ${bEMin}–${bEMax}/kWh</div>
+        <div class="check-note">Benchmark: € ${BENCHMARK_ENERGIA.min}–${BENCHMARK_ENERGIA.max}/kWh</div>
       </div>
       <div class="check-item">
         <div class="check-label">Media ultimi 3 mesi</div>
         <div class="check-value">€ ${avg3.toFixed(3)}/kWh</div>
-        <div class="check-note">Benchmark mercato: € ${bMin}–${bMax}/kWh</div>
+        <div class="check-note">Benchmark: € ${BENCHMARK_ALLIN.min}–${BENCHMARK_ALLIN.max}/kWh</div>
       </div>
       <div class="check-item">
         <div class="check-label">Lettura contatore</div>
         <div class="check-value">${letturaBadge}</div>
-        <div class="check-note">${last.lettura === 'stimata' ? '⚠ Potrebbe esserci ricalcolo' : 'Dati affidabili'}</div>
+        <div class="check-note">${last.lettura === 'stimata' ? '⚠ Possibile ricalcolo futuro' : 'Dati affidabili'}</div>
       </div>
       <div class="check-item">
         <div class="check-label">Potenza impegnata</div>
         <div class="check-value">${last.potenza_kw ? last.potenza_kw + ' kW' : '—'}</div>
-        <div class="check-note">${last.potenza_kw > 6 ? '⚠ Verifica se riducibile' : '✓ Ok'}</div>
+        <div class="check-note">${last.potenza_kw > 6 ? '⚠ Verifica se riducibile' : last.potenza_kw ? '✓ Ok' : '—'}</div>
       </div>
-    </div>
-    ${last.note ? '<div class="alert alert-warn" style="margin-top:10px"><span class="alert-icon">📌</span><span><strong>Note AI:</strong> ' + last.note + '</span></div>' : ''}
-  `;
+    </div>`;
 }
 
 function render() {
@@ -363,87 +386,69 @@ function render() {
     document.getElementById('emptyState').style.display = 'block';
     document.getElementById('tableBody').innerHTML = '';
     document.getElementById('checkCard').style.display = 'none';
-    renderCharts([], [], [], []);
+    renderCharts([],[],[],[]);
     return;
   }
   document.getElementById('emptyState').style.display = 'none';
   const validCost = bills.filter(b => b.prezzo_medio_kwh);
-  const avgCost = validCost.length ? validCost.reduce((s,b) => s+b.prezzo_medio_kwh, 0) / validCost.length : 0;
-  const avgConsume = bills.reduce((s,b) => s+b.consumo_kwh, 0) / n;
-  const total = bills.reduce((s,b) => s+b.importo_totale, 0);
+  const avgCost = validCost.length ? validCost.reduce((s,b)=>s+b.prezzo_medio_kwh,0)/validCost.length : 0;
+  const avgConsume = bills.reduce((s,b)=>s+b.consumo_kwh,0)/n;
+  const total = bills.reduce((s,b)=>s+b.importo_totale,0);
   const last = bills[n-1];
-  document.getElementById('mAvgCost').textContent = avgCost ? '€ ' + avgCost.toFixed(3) : '—';
-  document.getElementById('mAvgConsume').textContent = Math.round(avgConsume) + ' kWh';
-  document.getElementById('mTotal').textContent = '€ ' + total.toFixed(2);
-  document.getElementById('mFornitore').textContent = last.fornitore || '—';
-  document.getElementById('mOfferta').textContent = last.offerta || '—';
+  document.getElementById('mAvgCost').textContent = avgCost ? '€ '+avgCost.toFixed(3) : '—';
+  document.getElementById('mAvgConsume').textContent = Math.round(avgConsume)+' kWh';
+  document.getElementById('mTotal').textContent = '€ '+total.toFixed(2);
+  document.getElementById('mFornitore').textContent = last.fornitore||'—';
+  document.getElementById('mOfferta').textContent = last.offerta||'—';
   renderCheck();
-  const labels = bills.map(b => b.periodo);
-  const importi = bills.map(b => parseFloat(b.importo_totale.toFixed(2)));
-  const consumi = bills.map(b => parseFloat(b.consumo_kwh.toFixed(1)));
-  const costiMedi = bills.map(b => b.prezzo_medio_kwh ? parseFloat(b.prezzo_medio_kwh.toFixed(4)) : null);
-  renderCharts(labels, importi, consumi, costiMedi);
-  const tbody = document.getElementById('tableBody');
-  tbody.innerHTML = bills.slice().reverse().map(b => {
-    const lb = b.lettura === 'effettiva' ? '<span class="badge badge-ok">effettiva</span>' : b.lettura === 'stimata' ? '<span class="badge badge-warn">stimata</span>' : '<span class="badge badge-info">' + (b.lettura||'—') + '</span>';
-    const tp = b.tipo_prezzo === 'fisso' ? '<span class="badge badge-ok">fisso</span>' : b.tipo_prezzo === 'variabile' ? '<span class="badge badge-warn">variabile</span>' : b.tipo_prezzo ? '<span class="badge badge-info">' + b.tipo_prezzo + '</span>' : '—';
+
+  const labels = bills.map(b=>b.periodo);
+  const importi = bills.map(b=>parseFloat(b.importo_totale.toFixed(2)));
+  const consumi = bills.map(b=>parseFloat(b.consumo_kwh.toFixed(1)));
+  const costiMedi = bills.map(b=>b.prezzo_medio_kwh?parseFloat(b.prezzo_medio_kwh.toFixed(4)):null);
+  renderCharts(labels,importi,consumi,costiMedi);
+
+  document.getElementById('tableBody').innerHTML = bills.slice().reverse().map(b => {
+    const lb = b.lettura==='effettiva'?'<span class="badge badge-ok">effettiva</span>':b.lettura==='stimata'?'<span class="badge badge-warn">stimata</span>':'<span class="badge badge-info">'+(b.lettura||'—')+'</span>';
+    const tp = b.tipo_prezzo==='fisso'?'<span class="badge badge-ok">fisso</span>':b.tipo_prezzo==='variabile'?'<span class="badge badge-warn">variabile</span>':'<span class="badge badge-info">'+(b.tipo_prezzo||'—')+'</span>';
     return `<tr>
-      <td><strong>${b.periodo||'—'}</strong></td>
-      <td>${b.fornitore||'—'}</td>
-      <td style="font-size:11px;color:var(--text2)">${b.offerta||'—'}</td>
-      <td>${b.consumo_kwh != null ? b.consumo_kwh.toLocaleString('it-IT') : '—'}</td>
-      <td><strong>€ ${b.importo_totale != null ? b.importo_totale.toFixed(2) : '—'}</strong></td>
-      <td>${b.prezzo_medio_kwh != null ? b.prezzo_medio_kwh.toFixed(3) : '—'}</td>
+      <td><strong>${b.periodo}</strong></td>
+      <td>${b.fornitore||'—'}<br><span style="font-size:11px;color:var(--text3)">${b.offerta||''}</span></td>
+      <td>${b.consumo_kwh.toLocaleString('it-IT')}</td>
+      <td><strong>€ ${b.importo_totale.toFixed(2)}</strong></td>
+      <td>${b.prezzo_medio_kwh?b.prezzo_medio_kwh.toFixed(3):'—'}</td>
       <td>${tp}</td>
       <td>${lb}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="deleteBill(${b.id})" title="Elimina">✕</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteBill(${b.id})">✕</button></td>
     </tr>`;
   }).join('');
 }
 
-function deleteBill(id) {
-  if (!confirm('Eliminare questa bolletta dallo storico?')) return;
-  bills = bills.filter(b => b.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(bills));
-  render();
-}
-
-function confirmReset() {
-  if (!bills.length) return;
-  if (!confirm('Eliminare TUTTI i dati storici? Questa operazione non è reversibile.')) return;
-  bills = [];
-  localStorage.removeItem(STORAGE_KEY);
-  render();
-  setStatus('<div class="alert alert-info"><span class="alert-icon">ℹ️</span><span>Dati azzerati.</span></div>');
-}
-
-function renderCharts(labels, importi, consumi, costiMedi) {
-  if (chartI) { chartI.destroy(); chartI = null; }
-  if (chartC) { chartC.destroy(); chartC = null; }
+function renderCharts(labels,importi,consumi,costiMedi) {
+  if (chartI) { chartI.destroy(); chartI=null; }
+  if (chartC) { chartC.destroy(); chartC=null; }
   if (!labels.length) return;
-  chartI = new Chart(document.getElementById('chartImporti'), {
-    type: 'bar',
-    data: { labels, datasets: [
-      { label: 'Importo €', data: importi, backgroundColor: '#185FA5', borderRadius: 4, yAxisID: 'y' },
-      { label: '€/kWh', data: costiMedi, type: 'line', borderColor: '#1D9E75', backgroundColor: 'transparent', borderDash: [5,3], pointBackgroundColor: '#1D9E75', pointRadius: 5, yAxisID: 'y2', tension: 0.3, spanGaps: true }
+  chartI = new Chart(document.getElementById('chartImporti'),{
+    type:'bar',
+    data:{labels,datasets:[
+      {label:'Importo €',data:importi,backgroundColor:'#185FA5',borderRadius:4,yAxisID:'y'},
+      {label:'€/kWh',data:costiMedi,type:'line',borderColor:'#1D9E75',backgroundColor:'transparent',borderDash:[5,3],pointBackgroundColor:'#1D9E75',pointRadius:5,yAxisID:'y2',tension:0.3,spanGaps:true}
     ]},
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { autoSkip: false, maxRotation: 45, font: { size: 11 }, color: '#888780' }, grid: { display: false } },
-        y: { ticks: { callback: v => '€' + v, font: { size: 11 }, color: '#888780' }, grid: { color: 'rgba(0,0,0,0.06)' } },
-        y2: { position: 'right', ticks: { callback: v => v ? v.toFixed(3) : '', font: { size: 11 }, color: '#1D9E75' }, grid: { display: false } }
-      }
-    }
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{autoSkip:false,maxRotation:45,font:{size:11},color:'#888780'},grid:{display:false}},
+        y:{ticks:{callback:v=>'€'+v,font:{size:11},color:'#888780'},grid:{color:'rgba(0,0,0,0.06)'}},
+        y2:{position:'right',ticks:{callback:v=>v?v.toFixed(3):'',font:{size:11},color:'#1D9E75'},grid:{display:false}}
+      }}
   });
-  chartC = new Chart(document.getElementById('chartConsumi'), {
-    type: 'bar',
-    data: { labels, datasets: [{ label: 'kWh', data: consumi, backgroundColor: '#EF9F27', borderRadius: 4 }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { autoSkip: false, maxRotation: 45, font: { size: 11 }, color: '#888780' }, grid: { display: false } },
-        y: { ticks: { callback: v => v + ' kWh', font: { size: 11 }, color: '#888780' }, grid: { color: 'rgba(0,0,0,0.06)' } }
-      }
-    }
+  chartC = new Chart(document.getElementById('chartConsumi'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'kWh',data:consumi,backgroundColor:'#EF9F27',borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{autoSkip:false,maxRotation:45,font:{size:11},color:'#888780'},grid:{display:false}},
+        y:{ticks:{callback:v=>v+' kWh',font:{size:11},color:'#888780'},grid:{color:'rgba(0,0,0,0.06)'}}
+      }}
   });
 }
 
